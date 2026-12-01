@@ -13,7 +13,7 @@
 
 ## 📑 Table of Contents
 1. [🌐 Live Deployment Website](https://tyagiansh534.github.io/BackendDevelopment/)
-2. [🐳 PBL (Project-Based Learning) Microservices](#-project-based-learning-pbl)
+2. [🐳 PBL &amp; Evaluation 2 (Final Exam)](#-project-based-learning-pbl--end-exam-evaluation2)
 3. [🧪 Lab Experiments](#-lab-experiments-lab)
 4. [📚 Theory Lectures](#-theory-lectures-theory)
 5. [📝 Course Assignments](#-course-assignments)
@@ -25,7 +25,7 @@
 | Project | Lab Manual (README) | Live Website Page | Description | Key Tech |
 | :--- | :--- | :--- | :--- | :--- |
 | **Containerized FastAPI & Nginx Load Balancer** | **[PBL/README.md](PBL/README.md)** | **[Open Live Page](https://tyagiansh534.github.io/BackendDevelopment/PBL/index.html)** | Production multi-container microservice with dual FastAPI replicas, Nginx round-robin load balancing on port 8080, and 10/10 automated tests. | Docker Compose, FastAPI, Nginx, Uvicorn |
-| **Evaluation 2 — Containerized Django Todo App** | **[evaluation2/README.md](evaluation2/README.md)** | **[View Folder](https://github.com/tyagiansh534/BackendDevelopment/tree/main/evaluation2)** | Final Examination Task: Containerized Django To-Do CRUD app with persistent SQLite storage bind-mounted to `docker-data/`. | Docker, Django, SQLite, Volumes |
+| **Evaluation 2 — Containerized Django Todo App** | **[evaluation2/README.md](evaluation2/README.md)** | **[Open Live Page](https://tyagiansh534.github.io/BackendDevelopment/evaluation2/index.html)** | Final Examination Task: Containerized Django To-Do CRUD app with persistent SQLite storage bind-mounted to `docker-data/` and verified screenshots. | Docker, Django, SQLite, Volumes |
 
 ---
 

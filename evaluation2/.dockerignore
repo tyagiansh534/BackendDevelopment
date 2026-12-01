@@ -9,4 +9,5 @@ screenshots/
 .gitignore
 .env
 .vscode/
+index.html
 README.md
