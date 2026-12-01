@@ -29,3 +29,16 @@ docker run -it --rm \
 ### Step 2: Verify Two-Way Live Synchronization
 1. Edit `test.txt` on your host machine.
 2. In the container terminal, run `cat /app/test.txt` and observe the update immediately without rebuilding the image.
+
+---
+
+## 💻 Source Code
+
+### `test.txt`
+```text
+Hello from Host Machine!
+Author: Ansh Tyagi (SAP ID: 590014867)
+Course: Backend Development (Theory Unit 4 Docker Hands-on)
+This file is mounted directly into a running Docker container via a Bind Mount.
+Any changes made to this file on the host are immediately reflected inside the container.
+```
