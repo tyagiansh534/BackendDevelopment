@@ -90,7 +90,6 @@
             border-radius: 0.6rem;
             padding: 1.35rem;
             transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-            text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
@@ -105,9 +104,6 @@
             font-size: 1.1rem;
             color: #fff;
             margin-bottom: 0.45rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
         .card p {
             font-size: 0.9rem;
@@ -119,9 +115,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
             margin-top: auto;
             padding-top: 0.75rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.06);
         }
         .card-tag {
             font-size: 0.75rem;
@@ -131,10 +129,37 @@
             color: var(--text-muted);
             font-weight: 500;
         }
-        .view-link {
-            font-size: 0.8rem;
-            color: var(--accent);
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .action-link {
+            font-size: 0.78rem;
             font-weight: 600;
+            text-decoration: none;
+            padding: 0.28rem 0.6rem;
+            border-radius: 5px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .readme-link {
+            color: #e2e8f0;
+            background: rgba(37, 99, 235, 0.22);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .readme-link:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .demo-link {
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .demo-link:hover {
+            background: var(--accent);
+            color: #0f172a;
         }
         .pbl-banner {
             background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(56, 189, 248, 0.15));
@@ -147,6 +172,37 @@
             color: var(--accent);
             margin-bottom: 0.5rem;
             font-size: 1.4rem;
+        }
+        .pbl-actions {
+            margin-top: 1.1rem;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .pbl-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background 0.15s, color 0.15s;
+        }
+        .pbl-btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .pbl-btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .pbl-btn-secondary {
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        .pbl-btn-secondary:hover {
+            background: var(--accent);
+            color: #0f172a;
         }
         footer {
             margin-top: 4rem;
@@ -180,421 +236,525 @@
             <div>
                 <span class="badge">B.Tech CSE</span>
                 <span class="badge">CSFS3008 / CSFS3008P</span>
-                <span class="badge" style="border-color: var(--success); color: var(--success);">All 13 Lab Experiments Live</span>
+                <span class="badge" style="border-color: var(--success); color: var(--success);">All Lab Manuals &amp; Code Live</span>
             </div>
-            <div>
+            <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
                 <a href="https://github.com/tyagiansh534/BackendDevelopment" class="repo-btn" target="_blank">View GitHub Repository</a>
+                <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/README.md" class="repo-btn" style="background-color: #1e293b; border: 1px solid var(--accent); color: var(--accent);" target="_blank">Main README</a>
             </div>
         </header>
 
         <!-- PBL Microservices Section -->
         <div class="pbl-banner">
-            <h2>🐳 PBL Assignment: Production Microservices & Docker</h2>
-            <p>Production-grade multi-container architecture: dual FastAPI replicas (`fastapi-node-1` & `fastapi-node-2`), Nginx Round-Robin Load Balancer on port 8080, Docker Compose orchestration, and 10/10 automated tests.</p>
+            <h2>🐳 PBL Assignment: Production Microservices &amp; Docker</h2>
+            <p>Production-grade multi-container architecture: dual FastAPI replicas (<code>fastapi-node-1</code> &amp; <code>fastapi-node-2</code>), Nginx Round-Robin Load Balancer on port 8080, Docker Compose orchestration, and 10/10 automated tests.</p>
             <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
                 <span class="badge" style="background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: var(--success);">10/10 Tests Passed</span>
                 <span class="badge">FastAPI Replicas</span>
                 <span class="badge">Nginx Load Balancer</span>
-                <span class="badge">Prometheus Metrics</span>
+                <span class="badge">Docker Compose</span>
             </div>
-            <div style="margin-top: 1rem;">
-                <a href="PBL/index.html" style="color: var(--accent); font-weight: 600; text-decoration: underline;">Open PBL Interactive Project Page &rarr;</a>
+            <div class="pbl-actions">
+                <a href="PBL/index.html" class="pbl-btn pbl-btn-primary">Open PBL Page &rarr;</a>
+                <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/PBL/README.md" class="pbl-btn pbl-btn-secondary" target="_blank">📖 PBL README (Code &amp; Docs) &rarr;</a>
             </div>
         </div>
 
-        <!-- LAB EXPERIMENTS (ALL 13 INCLUDED - ALL DIRECT HTML PAGES) -->
+        <!-- LAB EXPERIMENTS (ALL 13 INCLUDED WITH DIRECT README + DEMO LINKS) -->
         <div class="section-header">
             <h2 class="section-title">🧪 Lab Experiments</h2>
             <span class="count-badge">13 Experiments</span>
         </div>
         <div class="grid">
-            <a href="Lab/Experiment%20-1/Experiment%20-1.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 01: HTML5 Elements</h3>
                     <p>Semantic HTML5 structure, forms, multimedia, tables, and portfolio layout.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">HTML5 / Semantic</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">HTML5</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%20-1/Experiment%20-1.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%20-1/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2005/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 05: JavaScript Essentials</h3>
                     <p>Strings, arrays, objects, higher-order functions, and in-memory Library Manager.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">JavaScript ES6</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2005/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2005/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2007/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 07: ES6 Advanced</h3>
                     <p>Arrow functions, destructuring, template literals, classes, and modular imports.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">ES6 Modules</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2007/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2007/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2008/index.html" class="card">
+            <div class="card">
                 <div>
-                    <h3>Experiment 08: DOM & Event Handling</h3>
+                    <h3>Experiment 08: DOM &amp; Event Handling</h3>
                     <p>DOM manipulation, event bubbling, event delegation, and interactive To-Do app.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">DOM Manipulation</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">DOM API</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2008/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2008/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2009/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 09: Asynchronous AJAX</h3>
                     <p>Fetch API, DOMParser, XML/JSON parsing, and dynamic partial content updates.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">AJAX / Fetch API</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">AJAX / Fetch</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2009/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2009/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2010/index.html" class="card">
+            <div class="card">
                 <div>
-                    <h3>Experiment 10: jQuery & AJAX</h3>
+                    <h3>Experiment 10: jQuery &amp; AJAX</h3>
                     <p>jQuery element selectors, CSS animations, effects, and $.ajax / $.getJSON data retrieval.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">jQuery / AJAX</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">jQuery</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2010/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2010/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2011/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 11: Academic Portal</h3>
                     <p>Interactive student portal with live search, XML/JSON source toggling, and course filters.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">Academic Portal</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">AJAX Portal</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2011/index.html" class="action-link demo-link">Live Demo &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2011/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/experiment%2012%20-%20A/index.html" class="card">
+            <div class="card">
                 <div>
-                    <h3>Experiment 12-A: Express & EJS MVC</h3>
+                    <h3>Experiment 12-A: Express &amp; EJS MVC</h3>
                     <p>Node.js web application using Express router, nodemon, and modular EJS view templates.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">Node / Express / EJS</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">Express / EJS</span>
+                    <div class="card-actions">
+                        <a href="Lab/experiment%2012%20-%20A/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/experiment%2012%20-%20A/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/experiment%2012-B/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 12-B: State Management</h3>
-                    <p>Server-side Session & Cookie state management with flash messages and user sessions.</p>
+                    <p>Server-side Session &amp; Cookie state management with flash messages and user sessions.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">Sessions & Cookies</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">Sessions / Cookies</span>
+                    <div class="card-actions">
+                        <a href="Lab/experiment%2012-B/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/experiment%2012-B/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/experiment%2013%20a/index.html" class="card">
+            <div class="card">
                 <div>
-                    <h3>Experiment 13-A: MongoDB & Mongoose</h3>
+                    <h3>Experiment 13-A: MongoDB &amp; Mongoose</h3>
                     <p>Mongoose schema modeling, CRUD operations, and Express user authentication routes.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">MongoDB / Mongoose</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">MongoDB</span>
+                    <div class="card-actions">
+                        <a href="Lab/experiment%2013%20a/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/experiment%2013%20a/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2013%20B%20-%20Express%20Mongoose%20Todo%20App/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 13-B: Express + Mongo Todo</h3>
                     <p>User registration, JWT authorization middleware, and protected relational Todo CRUD.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">JWT Auth / Mongoose</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">JWT / Mongoose</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2013%20B%20-%20Express%20Mongoose%20Todo%20App/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2013%20B%20-%20Express%20Mongoose%20Todo%20App/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Experiment%2015%20-%20Django%20Todo%20App%20v1%20Basic/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Experiment 15: Django To-Do App</h3>
                     <p>Full-featured To-Do app with Python Django (MVT architecture), ORM, and SQLite.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Python / Django</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Lab/Experiment%2015%20-%20Django%20Todo%20App%20v1%20Basic/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Experiment%2015%20-%20Django%20Todo%20App%20v1%20Basic/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Lab/Lab%20Evaluation%2001/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Lab Evaluation 01: Eisenhower Matrix</h3>
                     <p>4-quadrant task prioritization web application built with Express and PostgreSQL.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">PostgreSQL / Express</span>
-                    <span class="view-link">Open Experiment &rarr;</span>
+                    <span class="card-tag">PostgreSQL / EJS</span>
+                    <div class="card-actions">
+                        <a href="Lab/Lab%20Evaluation%2001/index.html" class="action-link demo-link">Overview &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Lab/Lab%20Evaluation%2001/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
         </div>
 
-        <!-- THEORY LECTURES (ALL 18 INCLUDED) -->
+        <!-- THEORY LECTURES (ALL 18 INCLUDED WITH DIRECT README + FOLDER LINKS) -->
         <div class="section-header">
             <h2 class="section-title">📚 Theory Lectures</h2>
             <span class="count-badge">18 Modules</span>
         </div>
         <div class="grid">
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L01-Node.js-Basics" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 01: Node.js Basics</h3>
                     <p>Native HTTP server, request routing, and JSON data endpoints.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Node.js HTTP</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L01-Node.js-Basics" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/L01-Node.js-Basics/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%203" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 03: Backend Environment</h3>
-                    <p>Express.js & Flask servers, HTTP request-response cycle, and status codes.</p>
+                    <p>Express.js &amp; Flask servers, HTTP request-response cycle, and status codes.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Express / Flask</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%203" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%203/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L04-HTTP-Requests-and-Responses" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 04: HTTP Inspection</h3>
                     <p>HTTP verbs, headers, DevTools network analysis, cURL, and Postman testing.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">HTTP / DevTools</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L04-HTTP-Requests-and-Responses" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/L04-HTTP-Requests-and-Responses/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L05-RESTful-APIs-FastAPI" class="card" target="_blank">
+            <div class="card">
                 <div>
-                    <h3>Lecture 05: FastAPI & Pydantic</h3>
+                    <h3>Lecture 05: FastAPI &amp; Pydantic</h3>
                     <p>RESTful API design with FastAPI, automatic Swagger docs, and Pydantic validation.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">FastAPI</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L05-RESTful-APIs-FastAPI" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/L05-RESTful-APIs-FastAPI/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L06-Session-Control" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 06: Session Management</h3>
                     <p>Server-side session storage, secure cookies, and query parameter handling.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="card-tag">Sessions & Cookies</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <span class="card-tag">Sessions &amp; Cookies</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L06-Session-Control" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/L06-Session-Control/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/L07-Web-Storage" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 07: Web Storage</h3>
                     <p>Client-side LocalStorage and SessionStorage APIs with JSON serialization.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Web Storage</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Theory/L07-Web-Storage/notes-app.html" class="action-link demo-link">Live App &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/L07-Web-Storage/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%208" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 08: Server-Side Rendering</h3>
                     <p>Dynamic template rendering across Node.js (EJS) and FastAPI (Jinja2).</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">SSR / Templating</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%208" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%208/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2013" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 13: Database Fundamentals</h3>
-                    <p>Relational SQL (PostgreSQL) vs Document NoSQL (MongoDB) schemas & queries.</p>
+                    <p>Relational SQL (PostgreSQL) vs Document NoSQL (MongoDB) schemas &amp; queries.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">PostgreSQL / MongoDB</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2013" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2013/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2014" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 14: Schema Normalization</h3>
                     <p>ER modeling and step-by-step 1NF, 2NF, and 3NF database normalization.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Normalization</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2014" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2014/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2015" class="card" target="_blank">
+            <div class="card">
                 <div>
-                    <h3>Lecture 15: Data Modeling & ORM</h3>
+                    <h3>Lecture 15: Data Modeling &amp; ORM</h3>
                     <p>Mongoose schema modeling, embedding vs referencing, virtuals, and validators.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Data Modeling</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2015" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2015/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2019" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 19: RESTful Endpoints</h3>
                     <p>FastAPI with SQLAlchemy and SQLite: CRUD, pagination, filtering, and error handling.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">FastAPI / SQLAlchemy</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2019" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2019/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2026" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 26: Django Framework</h3>
                     <p>Django project architecture, MVT design, ORM models, migrations, and REST endpoints.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Django MVT</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2026" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2026/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2029" class="card" target="_blank">
+            <div class="card">
                 <div>
-                    <h3>Lecture 29: Testing & Debugging</h3>
+                    <h3>Lecture 29: Testing &amp; Debugging</h3>
                     <p>Django test runner, parameterized tests, database isolation, and mock patching.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Django Tests</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2029" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2029/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2037" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 37: Docker Containerization</h3>
                     <p>FastAPI Dockerfile packaging, multi-stage layers, and port forwarding.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Docker</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2037" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2037/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2039" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Lecture 39: Docker Compose</h3>
-                    <p>Multi-service orchestration verifying FastAPI & Express identical API contracts.</p>
+                    <p>Multi-service orchestration verifying FastAPI &amp; Express identical API contracts.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Docker Compose</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Lecture%2039" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Lecture%2039/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/docker-bind" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Docker Bind Mounts</h3>
                     <p>Live host-to-container filesystem synchronization for rapid development.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Bind Mounts</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/docker-bind" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/docker-bind/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/docker-build" class="card" target="_blank">
+            <div class="card">
                 <div>
-                    <h3>Docker Build & Nginx</h3>
+                    <h3>Docker Build &amp; Nginx</h3>
                     <p>Building custom container images and serving static content via Nginx.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Dockerfile / Nginx</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Theory/docker-build/index.html" class="action-link demo-link">Live Page &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/docker-build/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/express-project" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Express Boilerplate</h3>
                     <p>Production-ready Express server setup with middleware and REST routes.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Express.js</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/express-project" class="action-link demo-link" target="_blank">Files &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/express-project/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
         </div>
 
-        <!-- ASSIGNMENTS SECTION (ALL 3 INCLUDED) -->
+        <!-- ASSIGNMENTS SECTION (ALL 3 INCLUDED WITH README LINKS) -->
         <div class="section-header">
             <h2 class="section-title">📝 Course Assignments</h2>
             <span class="count-badge">3 Assignments</span>
         </div>
         <div class="grid">
-            <a href="Theory/Assignment-1-Notes-Manager/index.html" class="card">
+            <div class="card">
                 <div>
                     <h3>Assignment 1: Notes Manager App</h3>
                     <p>Interactive web application using localStorage for persistent note management and filtering.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">LocalStorage / DOM</span>
-                    <span class="view-link">Open App &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Theory/Assignment-1-Notes-Manager/index.html" class="action-link demo-link">Open App &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Assignment-1-Notes-Manager/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="https://github.com/tyagiansh534/BackendDevelopment/tree/main/Theory/Assignment-2-PostgreSQL-JSONB" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Assignment 2: PostgreSQL JSONB</h3>
                     <p>PostgreSQL as SQL + NoSQL: hybrid schemas, GIN indexing, containment queries, and MongoDB comparison.</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">PostgreSQL / JSONB</span>
-                    <span class="view-link">View on GitHub &rarr;</span>
+                    <div class="card-actions">
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/590014867_assignment2.md" class="action-link demo-link" target="_blank">Report &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Theory/Assignment-2-PostgreSQL-JSONB/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
 
-            <a href="Assignment-3/AWS%20vs%20Cloud%20Run%20Functions_final.pdf" class="card" target="_blank">
+            <div class="card">
                 <div>
                     <h3>Assignment 3: Cloud Architecture Presentation</h3>
                     <p>Architectural presentation comparing AWS Lambda and Google Cloud Run Functions (Serverless FaaS).</p>
                 </div>
                 <div class="card-footer">
                     <span class="card-tag">Serverless / Cloud</span>
-                    <span class="view-link">Open Presentation PDF &rarr;</span>
+                    <div class="card-actions">
+                        <a href="Assignment-3/AWS%20vs%20Cloud%20Run%20Functions_final.pdf" class="action-link demo-link" target="_blank">PDF Slides &rarr;</a>
+                        <a href="https://github.com/tyagiansh534/BackendDevelopment/blob/main/Assignment-3/README.md" class="action-link readme-link" target="_blank">📖 README</a>
+                    </div>
                 </div>
-            </a>
+            </div>
         </div>
 
         <footer>
