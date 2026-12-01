@@ -35,6 +35,7 @@ evaluation2/
 ├── README.md                  # Full documentation & source code
 ├── docker-data/               # Local persistent directory mounted to /app/data
 │   └── db.sqlite3             # Persistent SQLite database (auto-generated at runtime)
+├── screenshots/               # Submission evidence screenshots for Viva/Evaluation
 ├── todo_project/
 │   ├── settings.py            # Configures DATA_DIR=/app/data & ALLOWED_HOSTS=['*']
 │   └── urls.py                # Root URL routing
@@ -151,16 +152,37 @@ docker rm todo-app
 
 ---
 
-## 11. Submission Evidence & Demonstration Checklist
-| # | Required Evidence | Command / Action |
+## 11. Submission Evidence & Screenshots
+| # | Required Evidence | Screenshot |
 | :--- | :--- | :--- |
-| **1** | Successful Docker image build | `docker build -t todo-app:v1 .` |
-| **2** | Running container verification | `docker ps` |
-| **3** | Application running in browser | Open `http://localhost:8080` & perform Create / Update / Delete |
-| **4** | Data stored inside `docker-data/` | `ls docker-data` & `docker exec todo-app ls -la /app/data` |
-| **5** | Container stopped and removed | `docker stop todo-app` & `docker rm todo-app` |
-| **6** | New container recreated | `docker run -d --name todo-app -p 8080:8000 -v "${PWD}/docker-data:/app/data" todo-app:v1` |
-| **7** | Data preserved after recreation | Refresh `http://localhost:8080` to verify tasks persist |
+| **1** | Successful Docker image build (`docker build -t todo-app:v1 .`) | [`01-docker-build.png`](screenshots/01-docker-build.png) |
+| **2** | Running container verification (`docker run` & `docker ps`) | [`02-docker-run-and-ps.png`](screenshots/02-docker-run-and-ps.png) |
+| **3** | Container startup logs & Django migrations (`docker logs todo-app`) | [`03-docker-logs-migrations.png`](screenshots/03-docker-logs-migrations.png) |
+| **4 & 5** | Data stored in `docker-data/` (`docker exec` + `ls docker-data`) & container stopped/removed (`docker stop`, `docker rm`, `docker ps -a`) | [`04-docker-data-and-stop-rm.png`](screenshots/04-docker-data-and-stop-rm.png) |
+| **6** | New container recreated with same volume (`docker run` + `docker ps`) | [`05-container-recreated.png`](screenshots/05-container-recreated.png) |
+| **3 & 7** | Application running at `http://localhost:8080` & data preserved (`"Backend endsem"`) after container recreation | [`06-app-browser-persisted-data.png`](screenshots/06-app-browser-persisted-data.png) |
+| **Cleanup** | Final container stop and removal (`docker stop` & `docker rm`) | [`07-final-cleanup.png`](screenshots/07-final-cleanup.png) |
+
+### 1. Successful Docker Image Build
+![Docker Build](screenshots/01-docker-build.png)
+
+### 2. Running Container (`docker run` & `docker ps`)
+![Docker Run and PS](screenshots/02-docker-run-and-ps.png)
+
+### 3. Container Logs & Database Migrations (`docker logs todo-app`)
+![Docker Logs](screenshots/03-docker-logs-migrations.png)
+
+### 4 & 5. Data Stored in `docker-data/` + Container Stopped & Removed
+![Docker Data and Stop/RM](screenshots/04-docker-data-and-stop-rm.png)
+
+### 6. New Container Recreated with Same Volume Mount
+![Container Recreated](screenshots/05-container-recreated.png)
+
+### 7. Application Running in Browser (`http://localhost:8080`) with Persisted Data After Recreation
+![App Running with Persisted Data](screenshots/06-app-browser-persisted-data.png)
+
+### 8. Final Cleanup (`docker stop` & `docker rm`)
+![Final Cleanup](screenshots/07-final-cleanup.png)
 
 ---
 

@@ -4,6 +4,7 @@ __pycache__/
 *.pyd
 *.sqlite3
 docker-data/
+screenshots/
 .git/
 .gitignore
 .env
