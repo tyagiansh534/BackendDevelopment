@@ -20,11 +20,12 @@
 
 ---
 
-## 🐳 Project-Based Learning (PBL)
+## 🐳 Project-Based Learning (PBL) & End Exam (`evaluation2/`)
 
 | Project | Lab Manual (README) | Live Website Page | Description | Key Tech |
 | :--- | :--- | :--- | :--- | :--- |
 | **Containerized FastAPI & Nginx Load Balancer** | **[PBL/README.md](PBL/README.md)** | **[Open Live Page](https://tyagiansh534.github.io/BackendDevelopment/PBL/index.html)** | Production multi-container microservice with dual FastAPI replicas, Nginx round-robin load balancing on port 8080, and 10/10 automated tests. | Docker Compose, FastAPI, Nginx, Uvicorn |
+| **Evaluation 2 — Containerized Django Todo App** | **[evaluation2/README.md](evaluation2/README.md)** | **[View Folder](https://github.com/tyagiansh534/BackendDevelopment/tree/main/evaluation2)** | Final Examination Task: Containerized Django To-Do CRUD app with persistent SQLite storage bind-mounted to `docker-data/`. | Docker, Django, SQLite, Volumes |
 
 ---
 
