@@ -151,6 +151,19 @@ docker rm todo-app
 
 ---
 
+## 11. Submission Evidence & Demonstration Checklist
+| # | Required Evidence | Command / Action |
+| :--- | :--- | :--- |
+| **1** | Successful Docker image build | `docker build -t todo-app:v1 .` |
+| **2** | Running container verification | `docker ps` |
+| **3** | Application running in browser | Open `http://localhost:8080` & perform Create / Update / Delete |
+| **4** | Data stored inside `docker-data/` | `ls docker-data` & `docker exec todo-app ls -la /app/data` |
+| **5** | Container stopped and removed | `docker stop todo-app` & `docker rm todo-app` |
+| **6** | New container recreated | `docker run -d --name todo-app -p 8080:8000 -v "${PWD}/docker-data:/app/data" todo-app:v1` |
+| **7** | Data preserved after recreation | Refresh `http://localhost:8080` to verify tasks persist |
+
+---
+
 ## 💻 Source Code
 
 ### `Dockerfile`
